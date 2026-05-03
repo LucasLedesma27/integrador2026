@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: foodstore
+      POSTGRES_PASSWORD: foodstore
+      POSTGRES_DB: foodstore
+    ports:
+      # Puerto alto en el host para no chocar con instalaciones locales (5432/5433, etc.)
+      - "15432:5432"
+    volumes:
+      - foodstore_pgdata:/var/lib/postgresql/data
+
+volumes:
+  foodstore_pgdata:

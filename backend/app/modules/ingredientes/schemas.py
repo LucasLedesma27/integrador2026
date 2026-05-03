@@ -1,0 +1,39 @@
+from datetime import datetime
+
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class IngredienteBase(BaseModel):
+    nombre: str = Field(min_length=1, max_length=100)
+    descripcion: str | None = None
+    es_alergeno: bool = False
+
+
+class IngredienteCreate(IngredienteBase):
+    pass
+
+
+class IngredienteUpdate(BaseModel):
+    nombre: str | None = Field(default=None, min_length=1, max_length=100)
+    descripcion: str | None = None
+    es_alergeno: bool | None = None
+
+
+class IngredienteOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    nombre: str
+    descripcion: str | None
+    es_alergeno: bool
+    created_at: datetime
+    updated_at: datetime
+    deleted_at: datetime | None
+
+
+class PaginatedIngredientes(BaseModel):
+    items: list[IngredienteOut]
+    total: int
+    page: int
+    page_size: int
+    pages: int
