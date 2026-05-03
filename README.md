@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Integrador Food Store — entrega 1 (en curso)
 
 ## Requisitos
@@ -33,3 +34,6 @@ Usuario de prueba tras el seed: `admin@foodstore.local` / `Admin123!`
 - `backend/` — FastAPI, SQLAlchemy, Alembic, módulos de dominio.
 - `frontend/` — (pendiente siguiente paso) SPA con login y CRUDs.
 - `2026Integrador/1_plant_uml/` — ERD de referencia.
+=======
+# integrador2026
+>>>>>>> ea1ef255208db239a475e5520da5b3a70a697085
